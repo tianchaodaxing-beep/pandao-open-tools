@@ -4,51 +4,31 @@
   const CATEGORIES = [
     { id: "finance", label: "经营与财务", labelEn: "Business & finance", radar: "finance" },
     { id: "sales", label: "采购与销售", labelEn: "Sourcing & sales", radar: "sales" },
-    { id: "delivery", label: "项目与工时", labelEn: "Delivery & time", radar: "team" },
+    { id: "delivery", label: "项目与工时", labelEn: "Delivery & time", radar: "delivery" },
     { id: "team", label: "协作与资料", labelEn: "Teamwork & docs", radar: "team" },
-    { id: "rescue", label: "专业修复", labelEn: "Specialist rescue", radar: "specialist" },
-    { id: "batch", label: "媒体与批处理", labelEn: "Media & batch", radar: "specialist" },
   ];
 
   const RADAR_SEGMENTS = [
     { id: "finance", label: "经营与财务", labelEn: "Business & finance", tone: "gold" },
     { id: "sales", label: "采购与销售", labelEn: "Sourcing & sales", tone: "blue" },
-    { id: "team", label: "协作与资料", labelEn: "Teamwork & docs", tone: "green" },
-    { id: "specialist", label: "专业修复与批处理", labelEn: "Specialist & batch", tone: "violet" },
+    { id: "team", label: "协作与资料", labelEn: "Teamwork & docs", tone: "sky" },
+    { id: "delivery", label: "项目与工时", labelEn: "Delivery & time", tone: "violet" },
   ];
 
   const CATALOG = [
-    { id: "pandao-profit", name: "成本与利润测算器", nameEn: "Cost and profit calculator", desc: "单品测算、批量表格计算与价格情景比较。", descEn: "Calculate individual or batch profitability and compare price scenarios.", category: "finance", kind: "browser", symbol: "¥", featured: true, open: "https://tianchaodaxing-beep.github.io/pandao-profit/", repo: "https://github.com/tianchaodaxing-beep/pandao-profit" },
-    { id: "pandao-quote", name: "报价单生成器", nameEn: "Quote generator", desc: "编辑报价项目、折扣和税率，打印或导出报价单。", descEn: "Edit quote lines, discounts and tax, then print or export the quote.", category: "finance", kind: "browser", symbol: "▤", featured: true, open: "https://tianchaodaxing-beep.github.io/pandao-quote/", repo: "https://github.com/tianchaodaxing-beep/pandao-quote" },
-    { id: "pandao-meeting", name: "会议与任务整理工具", nameEn: "Meeting and task organizer", desc: "提取会议行动项，编辑负责人和截止日期后导出。", descEn: "Extract meeting action items, edit owners and due dates, then export.", category: "team", kind: "browser", symbol: "▣", featured: true, open: "https://tianchaodaxing-beep.github.io/pandao-meeting/", repo: "https://github.com/tianchaodaxing-beep/pandao-meeting" },
-    { id: "pandao-schedule", name: "项目工期排程工具", nameEn: "Project schedule planner", desc: "录入工作天数和前置任务，生成日期排程、关键路径与逾期风险。", descEn: "Enter working days and predecessors to get dated schedules, the critical path and overdue risk.", category: "delivery", kind: "browser", symbol: "▥", featured: true, open: "https://tianchaodaxing-beep.github.io/pandao-schedule/", repo: "https://github.com/tianchaodaxing-beep/pandao-schedule" },
-    { id: "pandao-funnel", name: "客户转化分析器", nameEn: "Customer funnel analyzer", desc: "按同一统计范围录入客户阶段人数，比较转化率、客单价与每条线索价值。", descEn: "Enter stage counts for one scope and compare conversion, average order value and value per lead.", category: "sales", kind: "browser", symbol: "▽", featured: true, open: "https://tianchaodaxing-beep.github.io/pandao-funnel/", repo: "https://github.com/tianchaodaxing-beep/pandao-funnel" },
-    { id: "pandao-timesheet", name: "工时与服务费用计算器", nameEn: "Timesheet and service fee calculator", desc: "记录人员与项目工时，汇总可计费工时、利用率与服务费用。", descEn: "Log hours by person and project, then total billable hours, utilization and fees.", category: "delivery", kind: "browser", symbol: "◴", featured: true, open: "https://tianchaodaxing-beep.github.io/pandao-timesheet/", repo: "https://github.com/tianchaodaxing-beep/pandao-timesheet" },
-    { id: "pandao-cashflow", name: "现金流预算工具", nameEn: "Cash flow budget planner", desc: "编排月度收入和支出，查看月底余额与资金缺口。", descEn: "Plan monthly income and expenses, then review closing balances and shortfalls.", category: "finance", kind: "browser", symbol: "◈", open: "https://tianchaodaxing-beep.github.io/pandao-cashflow/", repo: "https://github.com/tianchaodaxing-beep/pandao-cashflow" },
-    { id: "pandao-receivables", name: "应收账款账龄助手", nameEn: "Receivables aging helper", desc: "按统计日期查看未收金额、逾期账龄和客户余额。", descEn: "Review unpaid amounts, overdue aging and customer balances as of a date.", category: "finance", kind: "browser", symbol: "◷", open: "https://tianchaodaxing-beep.github.io/pandao-receivables/", repo: "https://github.com/tianchaodaxing-beep/pandao-receivables" },
-    { id: "pandao-inventory", name: "库存与补货助手", nameEn: "Inventory and replenishment helper", desc: "根据销量、库存和采购周期计算补货数量。", descEn: "Calculate replenishment quantities from sales, stock and lead times.", category: "sales", kind: "browser", symbol: "▦", open: "https://tianchaodaxing-beep.github.io/pandao-inventory/", repo: "https://github.com/tianchaodaxing-beep/pandao-inventory" },
-    { id: "pandao-suppliers", name: "供应商评分比较器", nameEn: "Supplier score comparator", desc: "设置价格、质量、交期和服务权重，比较供应商评分。", descEn: "Set price, quality, delivery and service weights to compare suppliers.", category: "sales", kind: "browser", symbol: "◫", open: "https://tianchaodaxing-beep.github.io/pandao-suppliers/", repo: "https://github.com/tianchaodaxing-beep/pandao-suppliers" },
-    { id: "pandao-knowledge", name: "企业资料检索工具", nameEn: "Local document search", desc: "检索本机资料，显示原文、文件名和行号。", descEn: "Search local documents and show the source text, file name and line numbers.", category: "team", kind: "browser", symbol: "◪", open: "https://tianchaodaxing-beep.github.io/pandao-knowledge/", repo: "https://github.com/tianchaodaxing-beep/pandao-knowledge" },
-    { id: "pandao-reconcile", name: "表格清洗与对账工具", nameEn: "Spreadsheet cleanup and reconciliation", desc: "清洗重复行，匹配两份表格并导出差异。", descEn: "Clean duplicate rows, match two spreadsheets and export differences.", category: "team", kind: "browser", symbol: "◧", open: "https://tianchaodaxing-beep.github.io/pandao-reconcile/", repo: "https://github.com/tianchaodaxing-beep/pandao-reconcile" },
-    { id: "pandao-drill-origin-rescue", name: "Drill Origin Rescue", nameEn: "Drill Origin Rescue", desc: "Find a distinct drill origin offset against Gerber copper, keep hole sizes, and export an offline visual review draft.", descEn: "Find a distinct drill origin offset against Gerber copper, keep hole sizes, and export an offline visual review draft.", category: "rescue", kind: "browser", symbol: "DR", open: "https://tianchaodaxing-beep.github.io/pandao-drill-origin-rescue/#demo", repo: "https://github.com/tianchaodaxing-beep/pandao-drill-origin-rescue" },
-    { id: "pandao-bcf-link-rescue", name: "BCF Link Rescue", nameEn: "BCF Link Rescue", desc: "Recover component references after IFC reexports, preserve the original issue history, and export a local BCF review draft.", descEn: "Recover component references after IFC reexports, preserve the original issue history, and export a local BCF review draft.", category: "rescue", kind: "browser", symbol: "BC", open: "https://tianchaodaxing-beep.github.io/pandao-bcf-link-rescue/#demo", repo: "https://github.com/tianchaodaxing-beep/pandao-bcf-link-rescue" },
-    { id: "pandao-artwork-code-audit", name: "Artwork Code Audit", nameEn: "Artwork Code Audit", desc: "Check packaging proofs against approved GTINs, find wrong-product codes and missing pages, then export an annotated review packet locally.", descEn: "Check packaging proofs against approved GTINs, find wrong-product codes and missing pages, then export an annotated review packet locally.", category: "rescue", kind: "browser", symbol: "AC", open: "https://tianchaodaxing-beep.github.io/pandao-artwork-code-audit/", repo: "https://github.com/tianchaodaxing-beep/pandao-artwork-code-audit" },
-    { id: "pandao-backup-audio-rescue", name: "Backup Audio Rescue", nameEn: "Backup Audio Rescue", desc: "Recover missing speech from a backup WAV, align start times and clock drift, compare repairs and export the selected sections locally.", descEn: "Recover missing speech from a backup WAV, align start times and clock drift, compare repairs and export the selected sections locally.", category: "rescue", kind: "browser", symbol: "AR", open: "https://tianchaodaxing-beep.github.io/pandao-backup-audio-rescue/", repo: "https://github.com/tianchaodaxing-beep/pandao-backup-audio-rescue" },
-    { id: "pandao-route-photo-pack", name: "Route Photo Pack", nameEn: "Route Photo Pack", desc: "Turn inspection photos into station-named copies, a printable photo register and a list of route intervals without photos.", descEn: "Turn inspection photos into station-named copies, a printable photo register and a list of route intervals without photos.", category: "batch", kind: "browser", symbol: "RP", open: "https://tianchaodaxing-beep.github.io/pandao-route-photo-pack/", repo: "https://github.com/tianchaodaxing-beep/pandao-route-photo-pack" },
-    { id: "pandao-caption-conform", name: "Caption Conform", nameEn: "Caption Conform", desc: "Move reviewed subtitles to a revised video edit. Keep approved wording, review cut sentences and download all caption files together.", descEn: "Move reviewed subtitles to a revised video edit. Keep approved wording, review cut sentences and download all caption files together.", category: "batch", kind: "browser", symbol: "CC", open: "https://tianchaodaxing-beep.github.io/pandao-caption-conform/", repo: "https://github.com/tianchaodaxing-beep/pandao-caption-conform" },
-    { id: "pandao-revision-inbox", name: "Revision Inbox", nameEn: "Revision Inbox", desc: "Match PDF pages across renamed files and reordered releases. Review visual changes, additions and removals in one packet.", descEn: "Match PDF pages across renamed files and reordered releases. Review visual changes, additions and removals in one packet.", category: "team", kind: "browser", symbol: "▱", open: "https://tianchaodaxing-beep.github.io/pandao-revision-inbox/", repo: "https://github.com/tianchaodaxing-beep/pandao-revision-inbox" },
-    { id: "pandao-delivery-pack", name: "交付包自动组装", nameEn: "Delivery pack assembler", desc: "按交付清单挑选最新资料、检查缺件与版本冲突，为齐全项目生成独立交付包。", descEn: "Pick the latest files from a delivery list, check missing items and version conflicts, then build per-project delivery packs.", category: "delivery", kind: "browser", symbol: "▰", open: "https://tianchaodaxing-beep.github.io/pandao-delivery-pack/", repo: "https://github.com/tianchaodaxing-beep/pandao-delivery-pack" },
-    { id: "pandao-request-batch", name: "网页批量查询", nameEn: "Batch web queries", desc: "将网页读取请求转为参数表驱动的批量查询，支持分页、续跑、去重及导出核对，提供本机中文页面。", descEn: "Turn web read requests into parameter-driven batch queries with paging, resume, de-duplication and export checks.", category: "batch", kind: "local", symbol: "↗", open: "https://github.com/tianchaodaxing-beep/pandao-request-batch/releases/latest", repo: "https://github.com/tianchaodaxing-beep/pandao-request-batch" },
-    { id: "pandao-fault-locator", name: "故障定位工具", nameEn: "Fault locator", desc: "自动缩减复现故障所需的记录和字段，支持文本、CSV、JSON、Excel，生成可重复核对的样本与中文结论。", descEn: "Shrink the records and fields needed to reproduce a fault across text, CSV, JSON and Excel, then export a repeatable sample.", category: "batch", kind: "local", symbol: "↗", open: "https://github.com/tianchaodaxing-beep/pandao-fault-locator/releases/latest", repo: "https://github.com/tianchaodaxing-beep/pandao-fault-locator" },
-    { id: "pandao-reprokit", name: "故障缩减工具", nameEn: "Fault reducer", desc: "基于 Picire 二次开发：保留文件结构，自动缩减故障样本，核对同一错误并生成中文复现结论。", descEn: "Built on Picire: keep the file structure, shrink the failing sample, verify the same error and write the reproduction notes.", category: "batch", kind: "local", symbol: "↗", open: "https://github.com/tianchaodaxing-beep/pandao-reprokit/releases/latest", repo: "https://github.com/tianchaodaxing-beep/pandao-reprokit" },
-    { id: "pandao-product-publisher", name: "商品发布工具", nameEn: "Product publisher", desc: "读取商品资料，自动上传图片、填写商品与规格，批量发布并核对平台结果。支持 Coupang 与 WooCommerce。", descEn: "Read product data, upload images, fill products and variants, publish in batches and verify platform results for Coupang and WooCommerce.", category: "sales", kind: "local", symbol: "↗", open: "https://github.com/tianchaodaxing-beep/pandao-product-publisher/releases/latest", repo: "https://github.com/tianchaodaxing-beep/pandao-product-publisher" },
+    { id: "pandao-profit", name: "成本与利润测算器", nameEn: "Cost and profit calculator", desc: "单品测算、批量表格计算与价格情景比较。", descEn: "Calculate individual or batch profitability and compare price scenarios.", category: "finance", kind: "browser", symbol: "¥", featured: true, open: "https://tianchaodaxing-beep.github.io/pandao-profit/" },
+    { id: "pandao-quote", name: "报价单生成器", nameEn: "Quote generator", desc: "编辑报价项目、折扣和税率，打印或导出报价单。", descEn: "Edit quote lines, discounts and tax, then print or export the quote.", category: "finance", kind: "browser", symbol: "▤", featured: true, open: "https://tianchaodaxing-beep.github.io/pandao-quote/" },
+    { id: "pandao-meeting", name: "会议与任务整理工具", nameEn: "Meeting and task organizer", desc: "提取会议行动项，编辑负责人和截止日期后导出。", descEn: "Extract meeting action items, edit owners and due dates, then export.", category: "team", kind: "browser", symbol: "▣", featured: true, open: "https://tianchaodaxing-beep.github.io/pandao-meeting/" },
+    { id: "pandao-schedule", name: "项目工期排程工具", nameEn: "Project schedule planner", desc: "录入工作天数和前置任务，生成日期排程、关键路径与逾期风险。", descEn: "Enter working days and predecessors to get dated schedules, the critical path and overdue risk.", category: "delivery", kind: "browser", symbol: "▥", featured: true, open: "https://tianchaodaxing-beep.github.io/pandao-schedule/" },
+    { id: "pandao-funnel", name: "客户转化分析器", nameEn: "Customer funnel analyzer", desc: "按同一统计范围录入客户阶段人数，比较转化率、客单价与每条线索价值。", descEn: "Enter stage counts for one scope and compare conversion, average order value and value per lead.", category: "sales", kind: "browser", symbol: "▽", featured: true, open: "https://tianchaodaxing-beep.github.io/pandao-funnel/" },
+    { id: "pandao-timesheet", name: "工时与服务费用计算器", nameEn: "Timesheet and service fee calculator", desc: "记录人员与项目工时，汇总可计费工时、利用率与服务费用。", descEn: "Log hours by person and project, then total billable hours, utilization and fees.", category: "delivery", kind: "browser", symbol: "◴", featured: true, open: "https://tianchaodaxing-beep.github.io/pandao-timesheet/" },
+    { id: "pandao-cashflow", name: "现金流预算工具", nameEn: "Cash flow budget planner", desc: "编排月度收入和支出，查看月底余额与资金缺口。", descEn: "Plan monthly income and expenses, then review closing balances and shortfalls.", category: "finance", kind: "browser", symbol: "◈", open: "https://tianchaodaxing-beep.github.io/pandao-cashflow/" },
+    { id: "pandao-receivables", name: "应收账款账龄助手", nameEn: "Receivables aging helper", desc: "按统计日期查看未收金额、逾期账龄和客户余额。", descEn: "Review unpaid amounts, overdue aging and customer balances as of a date.", category: "finance", kind: "browser", symbol: "◷", open: "https://tianchaodaxing-beep.github.io/pandao-receivables/" },
+    { id: "pandao-inventory", name: "库存与补货助手", nameEn: "Inventory and replenishment helper", desc: "根据销量、库存和采购周期计算补货数量。", descEn: "Calculate replenishment quantities from sales, stock and lead times.", category: "sales", kind: "browser", symbol: "▦", open: "https://tianchaodaxing-beep.github.io/pandao-inventory/" },
+    { id: "pandao-suppliers", name: "供应商评分比较器", nameEn: "Supplier score comparator", desc: "设置价格、质量、交期和服务权重，比较供应商评分。", descEn: "Set price, quality, delivery and service weights to compare suppliers.", category: "sales", kind: "browser", symbol: "◫", open: "https://tianchaodaxing-beep.github.io/pandao-suppliers/" },
+    { id: "pandao-knowledge", name: "企业资料检索工具", nameEn: "Local document search", desc: "检索本机资料，显示原文、文件名和行号。", descEn: "Search local documents and show the source text, file name and line numbers.", category: "team", kind: "browser", symbol: "◪", open: "https://tianchaodaxing-beep.github.io/pandao-knowledge/" },
+    { id: "pandao-reconcile", name: "表格清洗与对账工具", nameEn: "Spreadsheet cleanup and reconciliation", desc: "清洗重复行，匹配两份表格并导出差异。", descEn: "Clean duplicate rows, match two spreadsheets and export differences.", category: "team", kind: "browser", symbol: "◧", open: "https://tianchaodaxing-beep.github.io/pandao-reconcile/" },
   ];
-
-  const BUSINESS_IDS = new Set([
-    "pandao-profit", "pandao-quote", "pandao-meeting", "pandao-schedule", "pandao-funnel", "pandao-timesheet",
-    "pandao-cashflow", "pandao-receivables", "pandao-inventory", "pandao-suppliers", "pandao-knowledge", "pandao-reconcile",
-  ]);
-  for (const tool of CATALOG) tool.suite = BUSINESS_IDS.has(tool.id) ? "business" : "specialist";
 
   const TOOL_MAP = Object.fromEntries(CATALOG.map((t) => [t.id, t]));
 
@@ -566,7 +546,6 @@
     const dashSummary = document.querySelector("#dash-summary");
     const dashKpis = document.querySelector("#dash-kpis");
     const dashOpenBtn = document.querySelector("#dash-open-btn");
-    const dashRepoBtn = document.querySelector("#dash-repo-btn");
     const dashFilterBtn = document.querySelector("#dash-filter-btn");
 
     const chartHeadTitle = document.querySelector("#chart-head-title");
@@ -667,10 +646,6 @@
         dashOpenBtn.dataset.hubOpen = tool.open;
         dashOpenBtn.href = api.withLang(tool.open, lang);
         dashOpenBtn.textContent = lang === "en" ? "Open " + tool.nameEn + " ↗" : "进入" + tool.name + " ↗";
-      }
-      if (dashRepoBtn && tool) {
-        dashRepoBtn.href = tool.repo;
-        dashRepoBtn.textContent = lang === "en" ? "Source" : "查看源码";
       }
       if (dashFilterBtn) {
         const cat = api.CATEGORIES.find((c) => c.id === sc.category);
@@ -969,8 +944,8 @@
             ? "Filtered"
             : "已按条件筛选"
           : lang === "en"
-            ? "Open in browser or run locally"
-            : "浏览器直接打开或下载到本机";
+            ? "Processed on your device"
+            : "数据在本机处理";
       }
       const percent = tools.length ? (visible.length / tools.length) * 100 : 0;
       renderDial(percent);

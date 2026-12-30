@@ -12,8 +12,8 @@
   --blue-600: #1d4ed8;
   --blue-wash: #eff5ff;
   --blue-soft: #dbeafe;
-  --positive: #047857;
-  --positive-wash: #ecfdf5;
+  --positive: #1d4ed8;
+  --positive-wash: #eff6ff;
   --gold: #d97706;
   --gold-wash: #fffbeb;
   --red: #dc2626;
@@ -679,7 +679,7 @@ h1 { font-size: 25px; line-height: 1.25; letter-spacing: -0.3px; color: var(--in
 .radar-seg { display: block; min-width: 3px; background: var(--blue); }
 .radar-seg.tone-gold { background: #f59e0b; }
 .radar-seg.tone-blue { background: #60a5fa; }
-.radar-seg.tone-green { background: #38bdf8; }
+.radar-seg.tone-sky { background: #38bdf8; }
 .radar-seg.tone-violet { background: #818cf8; }
 .radar-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--ink-2); }
 .radar-legend li { display: inline-flex; align-items: center; gap: 6px; }
@@ -687,7 +687,7 @@ h1 { font-size: 25px; line-height: 1.25; letter-spacing: -0.3px; color: var(--in
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); display: inline-block; }
 .dot.tone-gold { background: #f59e0b; }
 .dot.tone-blue { background: #60a5fa; }
-.dot.tone-green { background: #38bdf8; }
+.dot.tone-sky { background: #38bdf8; }
 .dot.tone-violet { background: #818cf8; }
 
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -705,7 +705,7 @@ h1 { font-size: 25px; line-height: 1.25; letter-spacing: -0.3px; color: var(--in
 .pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
 .pill.active b { color: #dbeafe; }
 
-/* 24 Tool Cards Matrix */
+/* Business tool cards */
 .tool-section { margin-bottom: 24px; }
 .section-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .section-head h2 { font-size: 17.5px; color: var(--ink); }
@@ -822,7 +822,7 @@ h1 { font-size: 25px; line-height: 1.25; letter-spacing: -0.3px; color: var(--in
   h1 { font-size: 19px; }
   .subtitle { font-size: 12px; margin-top: 3px; line-height: 1.42; }
   .hero-side { gap: 8px; align-items: center; }
-  .hero-stats { grid-template-columns: 1.45fr 1fr 1fr; gap: 6px; flex: 1; min-width: 0; }
+  .hero-stats { grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(0, 1fr)); gap: 6px; flex: 1; min-width: 0; }
   .hero-stat { padding: 6px 8px; border-radius: 10px; }
   .hs-label { font-size: 10.5px; }
   .hs-val { font-size: 16px; white-space: nowrap; }
@@ -833,7 +833,7 @@ h1 { font-size: 25px; line-height: 1.25; letter-spacing: -0.3px; color: var(--in
   .scenario-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
   .scenario-btn { padding: 7px 7px; gap: 5px; border-radius: 10px; }
   .sc-ico { width: 22px; height: 22px; font-size: 11px; border-radius: 7px; }
-  .sc-label { font-size: 11.5px; }
+  .sc-label { font-size: 11.5px; white-space: normal; overflow-wrap: anywhere; }
   .sc-sub { display: none; }
   .board-grid { gap: 10px; }
   .board-chart-card { order: -1; padding: 11px 10px; gap: 8px; }

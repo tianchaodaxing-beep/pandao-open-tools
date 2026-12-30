@@ -43,17 +43,17 @@ test("本地资源零坏链", () => {
 });
 
 test("目录完整性", () => {
-  assert.equal(hub.CATALOG.length, 24);
-  assert.equal(new Set(hub.CATALOG.map((t) => t.id)).size, 24);
-  assert.equal(new Set(hub.CATALOG.map((t) => t.open)).size, 24);
+  assert.equal(hub.CATALOG.length, 12);
+  assert.equal(new Set(hub.CATALOG.map((t) => t.id)).size, 12);
+  assert.equal(new Set(hub.CATALOG.map((t) => t.open)).size, 12);
   const html = readFile("index.html");
   for (const tool of hub.CATALOG) assert.ok(html.includes('data-tool="' + tool.id + '"'), "index.html 缺少 " + tool.id);
-  assert.equal((html.match(/data-tool="/g) || []).length, 24);
+  assert.equal((html.match(/data-tool="/g) || []).length, 12);
   const featured = html.slice(html.indexOf('data-section="featured"'), html.indexOf('data-section="business"'));
   for (const id of ["pandao-profit", "pandao-quote", "pandao-meeting"])
     assert.ok(featured.includes('data-tool="' + id + '"'), id + " 不在主力推荐区");
   assert.ok(html.indexOf('data-section="featured"') < html.indexOf('data-section="business"'));
-  assert.ok(html.indexOf('data-section="business"') < html.indexOf('data-section="specialist"'));
+  assert.doesNotMatch(html, /specialist|本机批处理|专业修复|媒体与批处理/);
   assert.deepEqual(hub.CATALOG.filter((t) => t.featured).map((t) => t.id), [
     "pandao-profit", "pandao-quote", "pandao-meeting", "pandao-schedule", "pandao-funnel", "pandao-timesheet",
   ]);
@@ -61,24 +61,24 @@ test("目录完整性", () => {
 
 test("搜索与分类筛选", () => {
   const counts = hub.categoryCounts(hub.CATALOG);
-  assert.equal(Object.values(counts).reduce((a, b) => a + b, 0), 24);
+  assert.equal(Object.values(counts).reduce((a, b) => a + b, 0), 12);
   assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "利润" }).map((t) => t.id), ["pandao-profit"]);
   assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "工时" }).map((t) => t.id), ["pandao-timesheet"]);
   assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "funnel" }).map((t) => t.id), ["pandao-funnel"]);
   assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "schedule" }).map((t) => t.id), ["pandao-schedule"]);
   assert.equal(hub.filterTools(hub.CATALOG, { category: "finance" }).length, 4);
-  assert.equal(hub.filterTools(hub.CATALOG, { category: "batch" }).length, 5);
-  assert.equal(hub.filterTools(hub.CATALOG, { category: "all" }).length, 24);
+  assert.deepEqual({ ...counts }, { finance: 4, sales: 3, delivery: 2, team: 3 });
+  assert.equal(hub.filterTools(hub.CATALOG, { category: "all" }).length, 12);
   assert.equal(hub.filterTools(hub.CATALOG, { query: "不存在的关键词" }).length, 0);
-  assert.deepEqual(hub.summary(hub.CATALOG), { total: 24, browser: 20, local: 4 });
+  assert.deepEqual(hub.summary(hub.CATALOG), { total: 12, browser: 12, local: 0 });
   const radar = hub.radarCounts(hub.CATALOG);
-  assert.equal(Object.values(radar).reduce((a, b) => a + b, 0), 24);
+  assert.equal(Object.values(radar).reduce((a, b) => a + b, 0), 12);
 });
 
 test("语言参数透传", () => {
   assert.equal(
-    hub.withLang("https://tianchaodaxing-beep.github.io/pandao-drill-origin-rescue/#demo", "en"),
-    "https://tianchaodaxing-beep.github.io/pandao-drill-origin-rescue/?lang=en#demo",
+    hub.withLang("https://tianchaodaxing-beep.github.io/pandao-inventory/#demo", "en"),
+    "https://tianchaodaxing-beep.github.io/pandao-inventory/?lang=en#demo",
   );
   assert.equal(
     hub.withLang("https://tianchaodaxing-beep.github.io/pandao-profit/", "en"),
@@ -89,11 +89,11 @@ test("语言参数透传", () => {
     "https://tianchaodaxing-beep.github.io/pandao-profit/",
   );
   assert.equal(
-    hub.withLang("https://tianchaodaxing-beep.github.io/pandao-drill-origin-rescue/?lang=en#demo", "zh"),
-    "https://tianchaodaxing-beep.github.io/pandao-drill-origin-rescue/#demo",
+    hub.withLang("https://tianchaodaxing-beep.github.io/pandao-inventory/?lang=en#demo", "zh"),
+    "https://tianchaodaxing-beep.github.io/pandao-inventory/#demo",
   );
   const html = readFile("index.html");
-  assert.equal((html.match(/data-bilingual/g) || []).length, 20);
+  assert.equal((html.match(/data-bilingual/g) || []).length, 12);
 });
 
 test("六大经营场景切换与目标工具绑定完整", () => {
@@ -169,15 +169,13 @@ test("三步串联工作流与统一字段约定", () => {
   }
 });
 
-test("24 张卡片双语、线上链接与零沙盒相对路径及零多余备注", () => {
+test("12 张卡片双语、线上链接与零沙盒相对路径及零多余备注", () => {
   const html = readFile("index.html");
   const i18nSrc = readFile("i18n.js");
   for (const tool of hub.CATALOG) {
     assert.ok(tool.name && tool.nameEn && tool.desc && tool.descEn, tool.id + " 缺少双语元数据");
-    assert.match(tool.open, /^https:\/\/(tianchaodaxing-beep\.github\.io|github\.com\/tianchaodaxing-beep)\//, tool.id + " open 链接不合规");
-    assert.match(tool.repo, /^https:\/\/github\.com\/tianchaodaxing-beep\//, tool.id + " repo 链接不合规");
+    assert.equal(tool.open, "https://tianchaodaxing-beep.github.io/" + tool.id + "/");
     assert.ok(html.includes('href="' + tool.open + '"'), "index.html 缺少工具线上链接: " + tool.open);
-    assert.ok(html.includes('href="' + tool.repo + '"'), "index.html 缺少源码链接: " + tool.repo);
     if (/[\u4e00-\u9fff]/.test(tool.name)) {
       assert.ok(i18nSrc.includes('"' + tool.name + '"'), "i18n.js 缺少中文工具名映射: " + tool.name);
     }
@@ -185,7 +183,7 @@ test("24 张卡片双语、线上链接与零沙盒相对路径及零多余备�
 
   // 检查全部 data-open / data-hub-open / 外部链接零沙盒相对路径
   const openLinks = [...html.matchAll(/(?:data-open|data-hub-open)="([^"]+)"/g)].map((m) => m[1]);
-  assert.ok(openLinks.length >= 29, "应包含 24 张工具卡及仪表盘/工作流直达链接");
+  assert.ok(openLinks.length >= 17, "应包含 12 张工具卡及仪表盘/工作流直达链接");
   for (const u of openLinks) {
     assert.match(u, /^https:\/\//, "发现非线上绝对链接: " + u);
     assert.ok(!/(\.\.\/|file:\/\/|localhost|127\.0\.0\.1|_ai_scratch|repos\/)/i.test(u), "发现沙盒路径泄露: " + u);
@@ -194,4 +192,15 @@ test("24 张卡片双语、线上链接与零沙盒相对路径及零多余备�
   // 红线：页面可见文案不含多余备注与演示数据角标
   assert.ok(!/(演示数据|假设示例|不是真实截图|内容由\s*AI\s*生成|请仔细甄别)/.test(html), "index.html 含违禁多余备注");
   assert.ok(!/(演示数据|假设示例|不是真实截图|内容由\s*AI\s*生成|请仔细甄别)/.test(readFile("hub.js")), "hub.js 含违禁多余备注");
+});
+
+test("目录、分类徽章和分布与业务清单一致", () => {
+  assert.doesNotMatch(readFile("index.html"), /https:\/\/github\.com\//);
+  assert.doesNotMatch(readFile("style.css"), /#047857/i);
+  const ids = "profit inventory reconcile cashflow quote funnel suppliers timesheet receivables schedule meeting knowledge".split(" ").map(s => "pandao-" + s);
+  assert.deepEqual(hub.CATALOG.map(t => t.id).sort(), ids.sort());
+  const counts = hub.categoryCounts(hub.CATALOG);
+  assert.deepEqual({ ...hub.radarCounts(hub.CATALOG) }, { ...counts });
+  const pills = [...readFile("index.html").matchAll(/data-category-pill="(\w+)">[^<]+<b>(\d+)<\/b>/g)];
+  assert.deepEqual(Object.fromEntries(pills.map(m => [m[1], Number(m[2])])), { all: 12, ...counts });
 });
