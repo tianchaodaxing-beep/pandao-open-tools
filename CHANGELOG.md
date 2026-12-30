@@ -1,3 +1,8 @@
+# 1.1.0
+
+目录页改为明净白瓷旗舰版式：顶部熊猫欢迎主视觉、主力推荐区、分类筛选与即时搜索。修正许可表述，不再把 24 款工具统一称为开源工具；12 款业务工具个人与非商用免费，商用授权联系 tianchaodaxing@gmail.com。英文界面下业务工具入口带上 ?lang=en 并保留 #demo 锚点。新增 tests/hub.test.cjs 与 package.json。
+
+The directory now uses the light porcelain flagship layout with a panda welcome visual, a featured strip, category filters and instant search. The licensing wording is corrected: the 24 tools are no longer described as one open-source set. In English mode, business tool links carry ?lang=en and keep their #demo anchors. Added tests/hub.test.cjs and package.json.
 # 1.0.14
 
 Add Drill Origin Rescue with a working Gerber and Excellon example, before/after overlays, offline review packets, source and installation downloads. The directory lists 24 tools and one project directory.

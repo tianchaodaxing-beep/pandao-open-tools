@@ -1,10 +1,16 @@
-# PANDAO open-source tools
+# PANDAO Business & Utility Tools
 
-[简体中文](README.md) · English
+[Simplified Chinese](README.md) · English
 
 24 tools and one project directory, with Chinese and English documentation. Browser tools run online or locally after download. Automation tools require installation according to their individual guides.
 
 [Open the English directory](https://tianchaodaxing-beep.github.io/pandao-open-tools/?lang=en)
+
+## Licensing
+
+- The 12 business tools (profit, quote, meeting, schedule, funnel, timesheet, cash flow, receivables, inventory, suppliers, document search and reconciliation) are released under the **PANDAO Personal & Non-Commercial License (v1.0)**: free for personal and non-commercial use; commercial use requires a separate written license from [tianchaodaxing@gmail.com](mailto:tianchaodaxing@gmail.com).
+- The 12 specialist rescue and batch tools follow the licenses of their own repositories, including their third-party notices.
+- This directory page itself is released under the MIT license.
 
 | Tool | Purpose | Usage | Download |
 |---|---|---|---|
@@ -20,9 +26,9 @@
 | [PANDAO fault locator](https://github.com/tianchaodaxing-beep/pandao-fault-locator) | Reduce records and fields while checking that the same program failure remains reproducible. | Download and run locally | [Download](https://github.com/tianchaodaxing-beep/pandao-fault-locator/releases/latest) |
 | [PANDAO reproduction toolkit](https://github.com/tianchaodaxing-beep/pandao-reprokit) | A Picire-based workflow for structured fault reduction and independent reproduction. | Download and run locally | [Download](https://github.com/tianchaodaxing-beep/pandao-reprokit/releases/latest) |
 | [PANDAO product publisher](https://github.com/tianchaodaxing-beep/pandao-product-publisher) | Prepare images and publish product data to WooCommerce or submit it to Coupang. | Download and run locally | [Download](https://github.com/tianchaodaxing-beep/pandao-product-publisher/releases/latest) |
-| [Customer funnel analyzer](https://github.com/tianchaodaxing-beep/pandao-funnel) | Compare customer stage conversion and won value within one reporting scope. | [Open](https://tianchaodaxing-beep.github.io/pandao-funnel/?lang=en) | [Download](https://github.com/tianchaodaxing-beep/pandao-funnel/releases/latest) |
-| [Timesheet and service fee calculator](https://github.com/tianchaodaxing-beep/pandao-timesheet) | Record time by person and project, and summarize billable hours and service fees. | [Open](https://tianchaodaxing-beep.github.io/pandao-timesheet/?lang=en) | [Download](https://github.com/tianchaodaxing-beep/pandao-timesheet/releases/latest) |
-| [Project schedule planner](https://github.com/tianchaodaxing-beep/pandao-schedule) | Schedule task dates and identify critical tasks using working days and predecessors. | [Open](https://tianchaodaxing-beep.github.io/pandao-schedule/?lang=en) | [Download](https://github.com/tianchaodaxing-beep/pandao-schedule/releases/latest) |
+| [Customer funnel analyzer](https://github.com/tianchaodaxing-beep/pandao-funnel) | Enter stage counts for one scope and compare conversion, average order value and value per lead. | [Open](https://tianchaodaxing-beep.github.io/pandao-funnel/?lang=en) | [Download](https://github.com/tianchaodaxing-beep/pandao-funnel/releases/latest) |
+| [Timesheet and service fee calculator](https://github.com/tianchaodaxing-beep/pandao-timesheet) | Log hours by person and project, then total billable hours, utilization and fees. | [Open](https://tianchaodaxing-beep.github.io/pandao-timesheet/?lang=en) | [Download](https://github.com/tianchaodaxing-beep/pandao-timesheet/releases/latest) |
+| [Project schedule planner](https://github.com/tianchaodaxing-beep/pandao-schedule) | Enter working days and predecessors to get dated schedules, the critical path and overdue risk. | [Open](https://tianchaodaxing-beep.github.io/pandao-schedule/?lang=en) | [Download](https://github.com/tianchaodaxing-beep/pandao-schedule/releases/latest) |
 | [Supplier score comparison](https://github.com/tianchaodaxing-beep/pandao-suppliers) | Weight price, quality, delivery and service to compare suppliers. | [Open](https://tianchaodaxing-beep.github.io/pandao-suppliers/?lang=en) | [Download](https://github.com/tianchaodaxing-beep/pandao-suppliers/releases/latest) |
 | [Cash flow budget planner](https://github.com/tianchaodaxing-beep/pandao-cashflow) | Plan monthly receipts and payments, and review balances and shortfalls. | [Open](https://tianchaodaxing-beep.github.io/pandao-cashflow/?lang=en) | [Download](https://github.com/tianchaodaxing-beep/pandao-cashflow/releases/latest) |
 | [Receivables aging assistant](https://github.com/tianchaodaxing-beep/pandao-receivables) | Review outstanding amounts, overdue aging and customer balances as of a selected date. | [Open](https://tianchaodaxing-beep.github.io/pandao-receivables/?lang=en) | [Download](https://github.com/tianchaodaxing-beep/pandao-receivables/releases/latest) |
@@ -34,6 +40,12 @@
 | [Cost and profit calculator](https://github.com/tianchaodaxing-beep/pandao-profit) | Calculate unit and batch profit, and compare price scenarios. | [Open](https://tianchaodaxing-beep.github.io/pandao-profit/?lang=en) | [Download](https://github.com/tianchaodaxing-beep/pandao-profit/releases/latest) |
 
 See each project for input formats, requirements, supported scope and licensing. Demo data is simulated and does not establish real customer results. Use fictional examples in public feedback; never post customer data or credentials.
+
+## What changed in 1.1.0
+
+- The directory uses the light porcelain flagship layout: a panda welcome visual on top, a featured strip, category filters and instant search across all 24 tools.
+- The licensing wording is corrected: the 24 tools are no longer described as one open-source set; see the licensing section above.
+- In English mode, business tool links carry `?lang=en` while keeping their `#demo` anchors.
 
 ## Contact
 

@@ -1,0 +1,197 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
+const hub = require("../hub.js");
+const rootDir = path.join(__dirname, "..");
+const readFile = (f) => fs.readFileSync(path.join(rootDir, f), "utf8");
+const PANDA_SHA = "fd8d593e7527d7b0e12e492ad7e389a3257b41caca16b1ee7453a062fd3971b2";
+
+test("许可表述准确", () => {
+  for (const f of ["index.html", "README.md", "README.en.md"]) {
+    const text = readFile(f);
+    assert.ok(!/开源业务工具/.test(text), f + " 仍把所有工具称为开源业务工具");
+    assert.ok(!/open-source tools/i.test(text), f + " 仍把所有工具称为 open-source tools");
+    assert.ok(!/open-source business tools/i.test(text), f + " 仍把所有工具称为 open-source business tools");
+    assert.match(text, /tianchaodaxing@gmail\.com/);
+  }
+  assert.match(readFile("index.html"), /个人与非商用免费/);
+  assert.match(readFile("README.en.md"), /Personal & Non-Commercial/i);
+});
+
+test("3D 熊猫内联且与官定原图一致", () => {
+  const panda = require("../panda.js");
+  const bytes = Buffer.from(panda.dataUri.replace(/^data:image\/png;base64,/, ""), "base64");
+  assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), PANDA_SHA);
+  assert.equal(panda.sha256, PANDA_SHA);
+});
+
+test("零远程资源引用与 A4 打印", () => {
+  const remote = /(?:<script[^>]+src|<link[^>]+href|<img[^>]+src)\s*=\s*["']https?:|url\(\s*["']?https?:|@import|fonts\.googleapis|cdn\./i;
+  for (const f of ["index.html", "style.css", "hub.js", "i18n.js", "panda.js"])
+    assert.ok(!remote.test(readFile(f)), f + " 含远程资源引用");
+  const css = readFile("style.css");
+  assert.match(css, /@media print/);
+  assert.match(css, /@page\s*\{\s*size:\s*A4/);
+  assert.match(css, /print-color-adjust:\s*exact/);
+});
+
+test("本地资源零坏链", () => {
+  const html = readFile("index.html");
+  const refs = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map((m) => m[1]).filter((u) => !/^(https?:|mailto:)/.test(u));
+  assert.ok(refs.length >= 4);
+  for (const ref of refs) assert.ok(fs.existsSync(path.join(rootDir, ref)), "缺少本地文件 " + ref);
+});
+
+test("目录完整性", () => {
+  assert.equal(hub.CATALOG.length, 24);
+  assert.equal(new Set(hub.CATALOG.map((t) => t.id)).size, 24);
+  assert.equal(new Set(hub.CATALOG.map((t) => t.open)).size, 24);
+  const html = readFile("index.html");
+  for (const tool of hub.CATALOG) assert.ok(html.includes('data-tool="' + tool.id + '"'), "index.html 缺少 " + tool.id);
+  assert.equal((html.match(/data-tool="/g) || []).length, 24);
+  const featured = html.slice(html.indexOf('data-section="featured"'), html.indexOf('data-section="business"'));
+  for (const id of ["pandao-profit", "pandao-quote", "pandao-meeting"])
+    assert.ok(featured.includes('data-tool="' + id + '"'), id + " 不在主力推荐区");
+  assert.ok(html.indexOf('data-section="featured"') < html.indexOf('data-section="business"'));
+  assert.ok(html.indexOf('data-section="business"') < html.indexOf('data-section="specialist"'));
+  assert.deepEqual(hub.CATALOG.filter((t) => t.featured).map((t) => t.id), [
+    "pandao-profit", "pandao-quote", "pandao-meeting", "pandao-schedule", "pandao-funnel", "pandao-timesheet",
+  ]);
+});
+
+test("搜索与分类筛选", () => {
+  const counts = hub.categoryCounts(hub.CATALOG);
+  assert.equal(Object.values(counts).reduce((a, b) => a + b, 0), 24);
+  assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "利润" }).map((t) => t.id), ["pandao-profit"]);
+  assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "工时" }).map((t) => t.id), ["pandao-timesheet"]);
+  assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "funnel" }).map((t) => t.id), ["pandao-funnel"]);
+  assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "schedule" }).map((t) => t.id), ["pandao-schedule"]);
+  assert.equal(hub.filterTools(hub.CATALOG, { category: "finance" }).length, 4);
+  assert.equal(hub.filterTools(hub.CATALOG, { category: "batch" }).length, 5);
+  assert.equal(hub.filterTools(hub.CATALOG, { category: "all" }).length, 24);
+  assert.equal(hub.filterTools(hub.CATALOG, { query: "不存在的关键词" }).length, 0);
+  assert.deepEqual(hub.summary(hub.CATALOG), { total: 24, browser: 20, local: 4 });
+  const radar = hub.radarCounts(hub.CATALOG);
+  assert.equal(Object.values(radar).reduce((a, b) => a + b, 0), 24);
+});
+
+test("语言参数透传", () => {
+  assert.equal(
+    hub.withLang("https://tianchaodaxing-beep.github.io/pandao-drill-origin-rescue/#demo", "en"),
+    "https://tianchaodaxing-beep.github.io/pandao-drill-origin-rescue/?lang=en#demo",
+  );
+  assert.equal(
+    hub.withLang("https://tianchaodaxing-beep.github.io/pandao-profit/", "en"),
+    "https://tianchaodaxing-beep.github.io/pandao-profit/?lang=en",
+  );
+  assert.equal(
+    hub.withLang("https://tianchaodaxing-beep.github.io/pandao-profit/?lang=en", "zh"),
+    "https://tianchaodaxing-beep.github.io/pandao-profit/",
+  );
+  assert.equal(
+    hub.withLang("https://tianchaodaxing-beep.github.io/pandao-drill-origin-rescue/?lang=en#demo", "zh"),
+    "https://tianchaodaxing-beep.github.io/pandao-drill-origin-rescue/#demo",
+  );
+  const html = readFile("index.html");
+  assert.equal((html.match(/data-bilingual/g) || []).length, 20);
+});
+
+test("六大经营场景切换与目标工具绑定完整", () => {
+  assert.equal(hub.SCENARIOS.length, 6);
+  const expectedIds = ["profit", "inventory", "reconcile", "cashflow", "quote", "funnel"];
+  assert.deepEqual(hub.SCENARIOS.map((s) => s.id), expectedIds);
+  const catalogIds = new Set(hub.CATALOG.map((t) => t.id));
+  const html = readFile("index.html");
+  for (const sc of hub.SCENARIOS) {
+    assert.ok(catalogIds.has(sc.toolId), "场景绑定了不存在的工具: " + sc.toolId);
+    assert.ok(hub.PREVIEW_CHARTS[sc.chartId], "场景绑定了不存在的折线图: " + sc.chartId);
+    assert.ok(sc.label && sc.labelEn && sc.headline && sc.headlineEn, "场景缺双语文本: " + sc.id);
+    assert.equal(sc.kpis.length, 3, "场景 KPI 应为 3 项: " + sc.id);
+    assert.ok(html.includes('data-scenario="' + sc.id + '"'), "index.html 缺少场景按钮: " + sc.id);
+    const chart = hub.getPreviewChart(sc.chartId);
+    assert.ok(sc.defaultIndex >= 0 && sc.defaultIndex < chart.points.length, "默认焦点越界: " + sc.id);
+    assert.equal(hub.getScenario(sc.id).id, sc.id);
+  }
+  assert.equal(hub.getScenario("unknown").id, "profit");
+});
+
+test("四类预览折线交互数据与几何计算严谨", () => {
+  const chartIds = ["profit", "inventory", "reconcile", "cashflow"];
+  assert.deepEqual(Object.keys(hub.PREVIEW_CHARTS), chartIds);
+  const catalogIds = new Set(hub.CATALOG.map((t) => t.id));
+  const html = readFile("index.html");
+
+  for (const id of chartIds) {
+    const ch = hub.getPreviewChart(id);
+    assert.ok(catalogIds.has(ch.toolId), "折线图绑定工具无效: " + id);
+    assert.ok(html.includes('data-chart="' + id + '"'), "index.html 缺少折线图切换标签: " + id);
+    assert.equal(ch.points.length, 8, id + " 应有 8 个采样点");
+    const geom = hub.computeChartGeometry(ch, 1000, 300);
+    assert.equal(geom.coords.length, 8);
+    assert.match(geom.linePath, /^M[\d.]+ [\d.]+( L[\d.]+ [\d.]+){7}$/);
+    assert.ok(geom.areaPath.endsWith(" Z"));
+    for (const c of geom.coords) {
+      assert.ok(Number.isFinite(c.x) && Number.isFinite(c.y));
+      assert.ok(c.xPct >= 0 && c.xPct <= 100 && c.yPct >= 0 && c.yPct <= 100);
+      assert.ok(c.point.x && c.point.xEn && c.point.tag && c.point.tagEn && c.point.detail && c.point.detailEn);
+    }
+  }
+
+  // 核心算例口径校验
+  const profitPts = hub.PREVIEW_CHARTS.profit.points;
+  assert.equal(profitPts.find((p) => p.x === "¥53.3").primary, 0);
+  assert.equal(profitPts.find((p) => p.x === "¥108").primary, 4920);
+  assert.equal(profitPts.find((p) => p.x === "¥120").primary, 6000);
+  assert.equal(profitPts.find((p) => p.x === "¥132").primary, 7080);
+
+  const reconcileGap = hub.PREVIEW_CHARTS.reconcile.points.reduce((sum, p) => sum + (p.primary - p.secondary), 0);
+  assert.equal(reconcileGap, -3360);
+
+  const invDelayMin = Math.min(...hub.PREVIEW_CHARTS.inventory.points.map((p) => p.secondary));
+  assert.equal(invDelayMin, -40);
+
+  const cashMin = Math.min(...hub.PREVIEW_CHARTS.cashflow.points.map((p) => p.secondary));
+  assert.equal(cashMin, 6.4);
+});
+
+test("三步串联工作流与统一字段约定", () => {
+  assert.deepEqual(
+    hub.WORKFLOW_STEPS.map((s) => s.toolId),
+    ["pandao-profit", "pandao-inventory", "pandao-reconcile"],
+  );
+  assert.deepEqual(
+    hub.FIELD_CONVENTIONS.map((f) => f.code),
+    ["SKU", "Currency", "YYYY-MM-DD"],
+  );
+  const html = readFile("index.html");
+  for (const text of ["测利润定底价", "排库存防断货", "对流水查少收", "SKU", "Currency", "YYYY-MM-DD", "零云端上传"]) {
+    assert.ok(html.includes(text), "index.html 缺少工作流或字段约定内容: " + text);
+  }
+});
+
+test("24 张卡片双语、线上链接与零沙盒相对路径及零多余备注", () => {
+  const html = readFile("index.html");
+  const i18nSrc = readFile("i18n.js");
+  for (const tool of hub.CATALOG) {
+    assert.ok(tool.name && tool.nameEn && tool.desc && tool.descEn, tool.id + " 缺少双语元数据");
+    assert.match(tool.open, /^https:\/\/(tianchaodaxing-beep\.github\.io|github\.com\/tianchaodaxing-beep)\//, tool.id + " open 链接不合规");
+    assert.match(tool.repo, /^https:\/\/github\.com\/tianchaodaxing-beep\//, tool.id + " repo 链接不合规");
+    assert.ok(html.includes('href="' + tool.open + '"'), "index.html 缺少工具线上链接: " + tool.open);
+    assert.ok(html.includes('href="' + tool.repo + '"'), "index.html 缺少源码链接: " + tool.repo);
+    if (/[\u4e00-\u9fff]/.test(tool.name)) {
+      assert.ok(i18nSrc.includes('"' + tool.name + '"'), "i18n.js 缺少中文工具名映射: " + tool.name);
+    }
+  }
+
+  // 检查全部 data-open / data-hub-open / 外部链接零沙盒相对路径
+  const openLinks = [...html.matchAll(/(?:data-open|data-hub-open)="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(openLinks.length >= 29, "应包含 24 张工具卡及仪表盘/工作流直达链接");
+  for (const u of openLinks) {
+    assert.match(u, /^https:\/\//, "发现非线上绝对链接: " + u);
+    assert.ok(!/(\.\.\/|file:\/\/|localhost|127\.0\.0\.1|_ai_scratch|repos\/)/i.test(u), "发现沙盒路径泄露: " + u);
+  }
+
+  // 红线：页面可见文案不含多余备注与演示数据角标
+  assert.ok(!/(演示数据|假设示例|不是真实截图|内容由\s*AI\s*生成|请仔细甄别)/.test(html), "index.html 含违禁多余备注");
+  assert.ok(!/(演示数据|假设示例|不是真实截图|内容由\s*AI\s*生成|请仔细甄别)/.test(readFile("hub.js")), "hub.js 含违禁多余备注");
+});
