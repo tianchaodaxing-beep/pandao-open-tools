@@ -2,13 +2,13 @@
 
 [Simplified Chinese](README.md) · English
 
-12 business tools in Chinese and English. Open them in your browser and process data on your device.
+13 browser tools in Chinese and English (with 10 languages in Told in Photos). Open them in your browser and process data on your device.
 
 [Open the English directory](https://tianchaodaxing-beep.github.io/pandao-open-tools/?lang=en)
 
 ## Licensing
 
-- The 12 business tools (profit, quote, meeting, schedule, funnel, timesheet, cash flow, receivables, inventory, suppliers, document search and reconciliation) are released under the **PANDAO Personal & Non-Commercial License (v1.0)**: free for personal and non-commercial use; commercial use requires a separate written license from [tianchaodaxing@gmail.com](mailto:tianchaodaxing@gmail.com).
+- The 13 tools (profit, quote, meeting, schedule, funnel, timesheet, cash flow, receivables, inventory, suppliers, document search, reconciliation, and Told in Photos) are released under the **PANDAO Personal & Non-Commercial License (v1.0)**: free for personal and non-commercial use; commercial use requires a separate written license from [tianchaodaxing@gmail.com](mailto:tianchaodaxing@gmail.com).
 - This directory page itself is released under the MIT license.
 
 | Tool | Purpose |
@@ -25,3 +25,4 @@
 | [Supplier score comparator](https://tianchaodaxing-beep.github.io/pandao-suppliers/?lang=en) | Set price, quality, delivery and service weights to compare suppliers. |
 | [Local document search](https://tianchaodaxing-beep.github.io/pandao-knowledge/?lang=en) | Search local documents and show the source text, file name and line numbers. |
 | [Spreadsheet cleanup and reconciliation](https://tianchaodaxing-beep.github.io/pandao-reconcile/?lang=en) | Clean duplicate rows, match two spreadsheets and export differences. |
+| [Told in Photos](https://tianchaodaxing-beep.github.io/pandao-family-film/?lang=en) | Pick old photos and a loved one's voice to make a short moving film. |

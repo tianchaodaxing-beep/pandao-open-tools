@@ -1,3 +1,9 @@
+# 1.4.0（2026-12-31）
+
+接入新工具「那时候 / Told in Photos」（老照片配家人声音做会动带字幕短片），按现有四分类放入「对账和资料 / 协作与资料」，支持桌面入口、关键词搜索与中英文语言透传。
+
+Added "Told in Photos" (turn old photos and a loved one's voice into a short moving film with captions) under Records & files / Teamwork & docs, with desktop tile, search, and language pass-through.
+
 # 1.3.0（2026-12-31）
 
 首页搜索框下面加了一排分类：全部、算钱、进货和客户、工期和工时、对账和资料。点哪一类就只看哪一类的工具，可以和搜索一起用。中英文和手机都支持。

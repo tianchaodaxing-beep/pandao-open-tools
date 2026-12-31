@@ -27,6 +27,8 @@
     "充足": "Sufficient",
     "采购周期": "Lead time",
     "表格清洗与对账工具": "Spreadsheet cleanup and reconciliation",
+    "那时候": "Told in Photos",
+    "选几张老照片，录一段家人说的话，做成会动带字幕的短片。": "Pick old photos and a loved one's voice to make a short moving film.",
     "一致": "Match",
     "差额": "Difference",
     "会议与任务整理工具": "Meeting and task organizer",

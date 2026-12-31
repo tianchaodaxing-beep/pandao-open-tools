@@ -28,6 +28,7 @@
     { id: "pandao-suppliers", name: "供应商评分比较器", nameEn: "Supplier score comparator", desc: "设置价格、质量、交期和服务权重，比较供应商评分。", descEn: "Set price, quality, delivery and service weights to compare suppliers.", category: "sales", kind: "browser", symbol: "◫", open: "https://tianchaodaxing-beep.github.io/pandao-suppliers/" },
     { id: "pandao-knowledge", name: "企业资料检索工具", nameEn: "Local document search", desc: "检索本机资料，显示原文、文件名和行号。", descEn: "Search local documents and show the source text, file name and line numbers.", category: "team", kind: "browser", symbol: "◪", open: "https://tianchaodaxing-beep.github.io/pandao-knowledge/" },
     { id: "pandao-reconcile", name: "表格清洗与对账工具", nameEn: "Spreadsheet cleanup and reconciliation", desc: "清洗重复行，匹配两份表格并导出差异。", descEn: "Clean duplicate rows, match two spreadsheets and export differences.", category: "team", kind: "browser", symbol: "◧", open: "https://tianchaodaxing-beep.github.io/pandao-reconcile/" },
+    { id: "pandao-family-film", name: "那时候", nameEn: "Told in Photos", desc: "选几张老照片，录一段家人说的话，做成会动带字幕的短片。", descEn: "Pick old photos and a loved one's voice to make a short moving film.", category: "team", kind: "browser", symbol: "◰", open: "https://tianchaodaxing-beep.github.io/pandao-family-film/" },
   ];
 
   const TOOL_MAP = Object.fromEntries(CATALOG.map((t) => [t.id, t]));

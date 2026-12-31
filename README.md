@@ -2,13 +2,13 @@
 
 简体中文 · [English](README.en.md)
 
-12 款业务工具，支持中英文。直接在浏览器打开，数据在本机处理。
+13 款工具，支持中英文（部分支持十国语言）。直接在浏览器打开，数据在本机处理。
 
 [打开工具目录](https://tianchaodaxing-beep.github.io/pandao-open-tools/)
 
 ## 许可
 
-- 12 款业务工具（利润、报价、会议、排程、转化、工时、现金流、应收、库存、供应商、资料检索、对账）按 **PANDAO Personal & Non-Commercial License (v1.0)** 发布：个人与非商用免费，商用须联系 [tianchaodaxing@gmail.com](mailto:tianchaodaxing@gmail.com) 单独取得书面授权。
+- 13 款工具（利润、报价、会议、排程、转化、工时、现金流、应收、库存、供应商、资料检索、对账、那时候）按 **PANDAO Personal & Non-Commercial License (v1.0)** 发布：个人与非商用免费，商用须联系 [tianchaodaxing@gmail.com](mailto:tianchaodaxing@gmail.com) 单独取得书面授权。
 - 本目录页本身按 MIT 许可发布。
 
 | 工具 | 用途 |
@@ -25,3 +25,4 @@
 | [供应商评分比较器](https://tianchaodaxing-beep.github.io/pandao-suppliers/) | 设置价格、质量、交期和服务权重，比较供应商评分。 |
 | [企业资料检索工具](https://tianchaodaxing-beep.github.io/pandao-knowledge/) | 检索本机资料，显示原文、文件名和行号。 |
 | [表格清洗与对账工具](https://tianchaodaxing-beep.github.io/pandao-reconcile/) | 清洗重复行，匹配两份表格并导出差异。 |
+| [那时候](https://tianchaodaxing-beep.github.io/pandao-family-film/) | 选几张老照片，录一段家人说的话，做成会动带字幕的短片。 |
