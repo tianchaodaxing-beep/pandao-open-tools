@@ -200,3 +200,20 @@ test("目录、分类徽章和分布与业务清单一致", () => {
     assert.match(before.match(/.*(class="[^"]*\bc-[^"]*")/s)[1], new RegExp("\\bc-" + tool.category + "\\b"), tool.id + " 分类颜色不对");
   }
 });
+
+test("分类按钮与工具目录一致", () => {
+  const html = readFile("index.html");
+  const buttons = [...html.matchAll(/<button [^>]*class="([^"]+)" data-cat="([^"]*)" aria-pressed="(true|false)">.*?<span data-en="([^"]+)">([^<]+)<\/span><\/button>/gs)];
+  assert.deepEqual(buttons.map((m) => m[2]), ["", "finance", "sales", "delivery", "team"]);
+  assert.deepEqual(buttons.map((m) => m[3]), ["true", "false", "false", "false", "false"]);
+  const [browse, results] = sections(html);
+  for (const [, cls, cat] of buttons.slice(1)) {
+    assert.equal(cls, "c-" + cat);
+    const count = hub.filterTools(hub.CATALOG, { category: cat }).length;
+    assert.ok(count > 0, cat + " 是空分类");
+    const inDesk = new RegExp('<(?:a|section) class="(?:wd w\\d|app) c-' + cat + '"', "g");
+    const inRows = new RegExp('<a class="row c-' + cat + '"', "g");
+    assert.equal(browse.match(inDesk).length, count, cat + " 桌面上的数量不对");
+    assert.equal(results.match(inRows).length, count, cat + " 搜索结果里的数量不对");
+  }
+});

@@ -1,3 +1,9 @@
+# 1.3.0（2026-12-31）
+
+首页搜索框下面加了一排分类：全部、算钱、进货和客户、工期和工时、对账和资料。点哪一类就只看哪一类的工具，可以和搜索一起用。中英文和手机都支持。
+
+The home page now has a row of categories under the search box: All, Money, Stock & customers, Time & schedule, Records & files. Pick one to see only its tools; it also works together with search, in both languages and on phones.
+
 # 1.2.0（2026-12-31）
 
 首页改为图标桌面：12 款工具各有图标，按经营与财务、采购与销售、项目与工时、协作与资料分成四种颜色，常用工具放大显示。支持搜索、中英文切换和手机浏览。
