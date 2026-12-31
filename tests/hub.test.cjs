@@ -6,6 +6,12 @@ const rootDir = path.join(__dirname, "..");
 const readFile = (f) => fs.readFileSync(path.join(rootDir, f), "utf8");
 const PANDA_SHA = "fd8d593e7527d7b0e12e492ad7e389a3257b41caca16b1ee7453a062fd3971b2";
 
+const sections = (html) => {
+  const at = html.search(/<section class="[^"]*\bres\b/);
+  assert.ok(at > 0, "缺少搜索结果区");
+  return [html.slice(0, at), html.slice(at)];
+};
+
 test("许可表述准确", () => {
   for (const f of ["index.html", "README.md", "README.en.md"]) {
     const text = readFile(f);
@@ -29,7 +35,7 @@ test("零远程资源引用与 A4 打印", () => {
   const remote = /(?:<script[^>]+src|<link[^>]+href|<img[^>]+src)\s*=\s*["']https?:|url\(\s*["']?https?:|@import|fonts\.googleapis|cdn\./i;
   for (const f of ["index.html", "style.css", "hub.js", "i18n.js", "panda.js"])
     assert.ok(!remote.test(readFile(f)), f + " 含远程资源引用");
-  const css = readFile("style.css");
+  const css = readFile("index.html");
   assert.match(css, /@media print/);
   assert.match(css, /@page\s*\{\s*size:\s*A4/);
   assert.match(css, /print-color-adjust:\s*exact/);
@@ -37,8 +43,7 @@ test("零远程资源引用与 A4 打印", () => {
 
 test("本地资源零坏链", () => {
   const html = readFile("index.html");
-  const refs = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map((m) => m[1]).filter((u) => !/^(https?:|mailto:)/.test(u));
-  assert.ok(refs.length >= 4);
+  const refs = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map((m) => m[1]).filter((u) => !/^(https?:|mailto:|data:)/.test(u));
   for (const ref of refs) assert.ok(fs.existsSync(path.join(rootDir, ref)), "缺少本地文件 " + ref);
 });
 
@@ -47,12 +52,13 @@ test("目录完整性", () => {
   assert.equal(new Set(hub.CATALOG.map((t) => t.id)).size, 12);
   assert.equal(new Set(hub.CATALOG.map((t) => t.open)).size, 12);
   const html = readFile("index.html");
-  for (const tool of hub.CATALOG) assert.ok(html.includes('data-tool="' + tool.id + '"'), "index.html 缺少 " + tool.id);
-  assert.equal((html.match(/data-tool="/g) || []).length, 12);
-  const featured = html.slice(html.indexOf('data-section="featured"'), html.indexOf('data-section="business"'));
-  for (const id of ["pandao-profit", "pandao-quote", "pandao-meeting"])
-    assert.ok(featured.includes('data-tool="' + id + '"'), id + " 不在主力推荐区");
-  assert.ok(html.indexOf('data-section="featured"') < html.indexOf('data-section="business"'));
+  const links = [...html.matchAll(/<a [^>]*href="(https:[^"]+)"[^>]*target="_blank" rel="noopener"/g)];
+  const [browse, results] = sections(html);
+  for (const tool of hub.CATALOG) {
+    assert.equal(browse.split('href="' + tool.open + '"').length - 1, 1, tool.id + " 在桌面上应出现一次");
+    assert.equal(results.split('href="' + tool.open + '"').length - 1, 1, tool.id + " 在搜索结果里应出现一次");
+  }
+  assert.equal(links.length, 24);
   assert.doesNotMatch(html, /specialist|本机批处理|专业修复|媒体与批处理/);
   assert.deepEqual(hub.CATALOG.filter((t) => t.featured).map((t) => t.id), [
     "pandao-profit", "pandao-quote", "pandao-meeting", "pandao-schedule", "pandao-funnel", "pandao-timesheet",
@@ -93,7 +99,9 @@ test("语言参数透传", () => {
     "https://tianchaodaxing-beep.github.io/pandao-inventory/#demo",
   );
   const html = readFile("index.html");
-  assert.equal((html.match(/data-bilingual/g) || []).length, 12);
+  assert.ok(html.includes('searchParams.set("lang","en")'));
+  assert.ok(html.includes('localStorage.getItem("pandao.language")'));
+  assert.ok(html.includes('new URLSearchParams(location.search).get("lang")'));
 });
 
 test("六大经营场景切换与目标工具绑定完整", () => {
@@ -101,13 +109,11 @@ test("六大经营场景切换与目标工具绑定完整", () => {
   const expectedIds = ["profit", "inventory", "reconcile", "cashflow", "quote", "funnel"];
   assert.deepEqual(hub.SCENARIOS.map((s) => s.id), expectedIds);
   const catalogIds = new Set(hub.CATALOG.map((t) => t.id));
-  const html = readFile("index.html");
   for (const sc of hub.SCENARIOS) {
     assert.ok(catalogIds.has(sc.toolId), "场景绑定了不存在的工具: " + sc.toolId);
     assert.ok(hub.PREVIEW_CHARTS[sc.chartId], "场景绑定了不存在的折线图: " + sc.chartId);
     assert.ok(sc.label && sc.labelEn && sc.headline && sc.headlineEn, "场景缺双语文本: " + sc.id);
     assert.equal(sc.kpis.length, 3, "场景 KPI 应为 3 项: " + sc.id);
-    assert.ok(html.includes('data-scenario="' + sc.id + '"'), "index.html 缺少场景按钮: " + sc.id);
     const chart = hub.getPreviewChart(sc.chartId);
     assert.ok(sc.defaultIndex >= 0 && sc.defaultIndex < chart.points.length, "默认焦点越界: " + sc.id);
     assert.equal(hub.getScenario(sc.id).id, sc.id);
@@ -119,12 +125,9 @@ test("四类预览折线交互数据与几何计算严谨", () => {
   const chartIds = ["profit", "inventory", "reconcile", "cashflow"];
   assert.deepEqual(Object.keys(hub.PREVIEW_CHARTS), chartIds);
   const catalogIds = new Set(hub.CATALOG.map((t) => t.id));
-  const html = readFile("index.html");
-
   for (const id of chartIds) {
     const ch = hub.getPreviewChart(id);
     assert.ok(catalogIds.has(ch.toolId), "折线图绑定工具无效: " + id);
-    assert.ok(html.includes('data-chart="' + id + '"'), "index.html 缺少折线图切换标签: " + id);
     assert.equal(ch.points.length, 8, id + " 应有 8 个采样点");
     const geom = hub.computeChartGeometry(ch, 1000, 300);
     assert.equal(geom.coords.length, 8);
@@ -163,10 +166,6 @@ test("三步串联工作流与统一字段约定", () => {
     hub.FIELD_CONVENTIONS.map((f) => f.code),
     ["SKU", "Currency", "YYYY-MM-DD"],
   );
-  const html = readFile("index.html");
-  for (const text of ["测利润定底价", "排库存防断货", "对流水查少收", "SKU", "Currency", "YYYY-MM-DD", "零云端上传"]) {
-    assert.ok(html.includes(text), "index.html 缺少工作流或字段约定内容: " + text);
-  }
 });
 
 test("12 张卡片双语、线上链接与零沙盒相对路径及零多余备注", () => {
@@ -181,13 +180,7 @@ test("12 张卡片双语、线上链接与零沙盒相对路径及零多余备�
     }
   }
 
-  // 检查全部 data-open / data-hub-open / 外部链接零沙盒相对路径
-  const openLinks = [...html.matchAll(/(?:data-open|data-hub-open)="([^"]+)"/g)].map((m) => m[1]);
-  assert.ok(openLinks.length >= 17, "应包含 12 张工具卡及仪表盘/工作流直达链接");
-  for (const u of openLinks) {
-    assert.match(u, /^https:\/\//, "发现非线上绝对链接: " + u);
-    assert.ok(!/(\.\.\/|file:\/\/|localhost|127\.0\.0\.1|_ai_scratch|repos\/)/i.test(u), "发现沙盒路径泄露: " + u);
-  }
+  assert.ok(!/(\.\.\/|file:\/\/|localhost|127\.0\.0\.1|_ai_scratch|repos\/)/i.test(html), "发现沙盒路径泄露");
 
   // 红线：页面可见文案不含多余备注与演示数据角标
   assert.ok(!/(演示数据|假设示例|不是真实截图|内容由\s*AI\s*生成|请仔细甄别)/.test(html), "index.html 含违禁多余备注");
@@ -201,6 +194,9 @@ test("目录、分类徽章和分布与业务清单一致", () => {
   assert.deepEqual(hub.CATALOG.map(t => t.id).sort(), ids.sort());
   const counts = hub.categoryCounts(hub.CATALOG);
   assert.deepEqual({ ...hub.radarCounts(hub.CATALOG) }, { ...counts });
-  const pills = [...readFile("index.html").matchAll(/data-category-pill="(\w+)">[^<]+<b>(\d+)<\/b>/g)];
-  assert.deepEqual(Object.fromEntries(pills.map(m => [m[1], Number(m[2])])), { all: 12, ...counts });
+  const [browse] = sections(readFile("index.html"));
+  for (const tool of hub.CATALOG) {
+    const before = browse.slice(0, browse.indexOf('href="' + tool.open + '"'));
+    assert.match(before.match(/.*(class="[^"]*\bc-[^"]*")/s)[1], new RegExp("\\bc-" + tool.category + "\\b"), tool.id + " 分类颜色不对");
+  }
 });

@@ -1,3 +1,9 @@
+# 1.2.0（2026-12-31）
+
+首页改为图标桌面：12 款工具各有图标，按经营与财务、采购与销售、项目与工时、协作与资料分成四种颜色，常用工具放大显示。支持搜索、中英文切换和手机浏览。
+
+The home page is now an icon desktop. Each of the 12 tools has its own icon, four colours mark the categories, and frequently used tools are shown larger. Search, language switching and phone layout are supported.
+
 # 2026-12-30
 
 首页集中展示 12 款业务工具，分为经营与财务、采购与销售、项目与工时、协作与资料。中英文搜索、筛选和场景分布同步更新。
