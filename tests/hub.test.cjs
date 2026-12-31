@@ -217,3 +217,9 @@ test("分类按钮与工具目录一致", () => {
     assert.equal(results.match(inRows).length, count, cat + " 搜索结果里的数量不对");
   }
 });
+
+test("标签页标题与图标", () => {
+  const html = readFile("index.html");
+  assert.equal(html.match(/<title[^>]*>([^<]*)<\/title>/)[1], "PANDAO 业务工具");
+  assert.equal(html.match(/<link rel="icon" type="image\/png" href="data:image\/png;base64,/g).length, 1);
+});
