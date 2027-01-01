@@ -1,8 +1,8 @@
 {
   "name": "pandao-open-tools",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
-  "description": "PANDAO 工具总站：13 款工具的导航页。",
+  "description": "PANDAO 工具总站：14 款工具的导航页。",
   "license": "MIT",
   "scripts": {
     "test": "node --test tests/*.test.cjs"

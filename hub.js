@@ -29,6 +29,7 @@
     { id: "pandao-knowledge", name: "企业资料检索工具", nameEn: "Local document search", desc: "检索本机资料，显示原文、文件名和行号。", descEn: "Search local documents and show the source text, file name and line numbers.", category: "team", kind: "browser", symbol: "◪", open: "https://tianchaodaxing-beep.github.io/pandao-knowledge/" },
     { id: "pandao-reconcile", name: "表格清洗与对账工具", nameEn: "Spreadsheet cleanup and reconciliation", desc: "清洗重复行，匹配两份表格并导出差异。", descEn: "Clean duplicate rows, match two spreadsheets and export differences.", category: "team", kind: "browser", symbol: "◧", open: "https://tianchaodaxing-beep.github.io/pandao-reconcile/" },
     { id: "pandao-family-film", name: "那时候", nameEn: "Told in Photos", desc: "选几张老照片，录一段家人说的话，做成会动带字幕的短片。", descEn: "Pick old photos and a loved one's voice to make a short moving film.", category: "team", kind: "browser", symbol: "◰", open: "https://tianchaodaxing-beep.github.io/pandao-family-film/" },
+    { id: "pandao-id-photo", name: "全球证件照工坊", nameEn: "Passport & ID Photo Workshop", desc: "各国护照、签证与考证照片本地制作，按官方规格校准头高，支持换底与 4×6 寸 300 DPI 冲印拼版。", descEn: "Make passport, visa and ID photos locally with head-height calibration, background change and 4×6 300 DPI print sheets.", category: "team", kind: "browser", symbol: "◲", open: "https://tianchaodaxing-beep.github.io/pandao-id-photo/" },
   ];
 
   const TOOL_MAP = Object.fromEntries(CATALOG.map((t) => [t.id, t]));

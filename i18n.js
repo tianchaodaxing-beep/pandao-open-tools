@@ -29,6 +29,8 @@
     "表格清洗与对账工具": "Spreadsheet cleanup and reconciliation",
     "那时候": "Told in Photos",
     "选几张老照片，录一段家人说的话，做成会动带字幕的短片。": "Pick old photos and a loved one's voice to make a short moving film.",
+    "全球证件照工坊": "Passport & ID Photo Workshop",
+    "各国护照、签证与考证照片本地制作，按官方规格校准头高，支持换底与 4×6 寸 300 DPI 冲印拼版。": "Make passport, visa and ID photos locally with head-height calibration, background change and 4×6 300 DPI print sheets.",
     "一致": "Match",
     "差额": "Difference",
     "会议与任务整理工具": "Meeting and task organizer",

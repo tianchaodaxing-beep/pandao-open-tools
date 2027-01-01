@@ -1,3 +1,9 @@
+# 1.5.0（2027-01-02）
+
+接入新工具「全球证件照工坊 / Passport & ID Photo Workshop」（各国护照、签证与考证照片本地制作，按官方规格校准头高，支持素墙换底、十国语言与 4×6 寸 300 DPI 冲印拼版），放入「对账和资料 / 协作与资料」并保持桌面四行满排，支持关键词搜索与中英文语言透传。
+
+Added "Passport & ID Photo Workshop" (local passport, visa and ID photo editor with official head-height calibration, background change, 10 languages and 4×6 300 DPI print sheets) under Records & files / Teamwork & docs with desktop card, search, and language pass-through.
+
 # 1.4.0（2026-12-31）
 
 接入新工具「那时候 / Told in Photos」（老照片配家人声音做会动带字幕短片），按现有四分类放入「对账和资料 / 协作与资料」，支持桌面入口、关键词搜索与中英文语言透传。

@@ -48,9 +48,9 @@ test("本地资源零坏链", () => {
 });
 
 test("目录完整性", () => {
-  assert.equal(hub.CATALOG.length, 13);
-  assert.equal(new Set(hub.CATALOG.map((t) => t.id)).size, 13);
-  assert.equal(new Set(hub.CATALOG.map((t) => t.open)).size, 13);
+  assert.equal(hub.CATALOG.length, 14);
+  assert.equal(new Set(hub.CATALOG.map((t) => t.id)).size, 14);
+  assert.equal(new Set(hub.CATALOG.map((t) => t.open)).size, 14);
   const html = readFile("index.html");
   const links = [...html.matchAll(/<a [^>]*href="(https:[^"]+)"[^>]*target="_blank" rel="noopener"/g)];
   const [browse, results] = sections(html);
@@ -58,7 +58,7 @@ test("目录完整性", () => {
     assert.equal(browse.split('href="' + tool.open + '"').length - 1, 1, tool.id + " 在桌面上应出现一次");
     assert.equal(results.split('href="' + tool.open + '"').length - 1, 1, tool.id + " 在搜索结果里应出现一次");
   }
-  assert.equal(links.length, 26);
+  assert.equal(links.length, 28);
   assert.doesNotMatch(html, /specialist|本机批处理|专业修复|媒体与批处理/);
   assert.deepEqual(hub.CATALOG.filter((t) => t.featured).map((t) => t.id), [
     "pandao-profit", "pandao-quote", "pandao-meeting", "pandao-schedule", "pandao-funnel", "pandao-timesheet",
@@ -67,19 +67,21 @@ test("目录完整性", () => {
 
 test("搜索与分类筛选", () => {
   const counts = hub.categoryCounts(hub.CATALOG);
-  assert.equal(Object.values(counts).reduce((a, b) => a + b, 0), 13);
+  assert.equal(Object.values(counts).reduce((a, b) => a + b, 0), 14);
   assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "利润" }).map((t) => t.id), ["pandao-profit"]);
   assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "老照片" }).map((t) => t.id), ["pandao-family-film"]);
+  assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "证件照" }).map((t) => t.id), ["pandao-id-photo"]);
+  assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "passport" }).map((t) => t.id), ["pandao-id-photo"]);
   assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "工时" }).map((t) => t.id), ["pandao-timesheet"]);
   assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "funnel" }).map((t) => t.id), ["pandao-funnel"]);
   assert.deepEqual(hub.filterTools(hub.CATALOG, { query: "schedule" }).map((t) => t.id), ["pandao-schedule"]);
   assert.equal(hub.filterTools(hub.CATALOG, { category: "finance" }).length, 4);
-  assert.deepEqual({ ...counts }, { finance: 4, sales: 3, delivery: 2, team: 4 });
-  assert.equal(hub.filterTools(hub.CATALOG, { category: "all" }).length, 13);
+  assert.deepEqual({ ...counts }, { finance: 4, sales: 3, delivery: 2, team: 5 });
+  assert.equal(hub.filterTools(hub.CATALOG, { category: "all" }).length, 14);
   assert.equal(hub.filterTools(hub.CATALOG, { query: "不存在的关键词" }).length, 0);
-  assert.deepEqual(hub.summary(hub.CATALOG), { total: 13, browser: 13, local: 0 });
+  assert.deepEqual(hub.summary(hub.CATALOG), { total: 14, browser: 14, local: 0 });
   const radar = hub.radarCounts(hub.CATALOG);
-  assert.equal(Object.values(radar).reduce((a, b) => a + b, 0), 13);
+  assert.equal(Object.values(radar).reduce((a, b) => a + b, 0), 14);
 });
 
 test("语言参数透传", () => {
@@ -191,7 +193,7 @@ test("12 张卡片双语、线上链接与零沙盒相对路径及零多余备�
 test("目录、分类徽章和分布与业务清单一致", () => {
   assert.doesNotMatch(readFile("index.html"), /https:\/\/github\.com\//);
   assert.doesNotMatch(readFile("style.css"), /#047857/i);
-  const ids = "profit inventory reconcile cashflow quote funnel suppliers timesheet receivables schedule meeting knowledge family-film".split(" ").map(s => "pandao-" + s);
+  const ids = "profit inventory reconcile cashflow quote funnel suppliers timesheet receivables schedule meeting knowledge family-film id-photo".split(" ").map(s => "pandao-" + s);
   assert.deepEqual(hub.CATALOG.map(t => t.id).sort(), ids.sort());
   const counts = hub.categoryCounts(hub.CATALOG);
   assert.deepEqual({ ...hub.radarCounts(hub.CATALOG) }, { ...counts });
